@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#141e30,#243b55);
+overflow:hidden;
+text-align:center;
+color:white;
+}
+
+/* card */
+
+.box{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(8px);
+padding:40px;
+border-radius:20px;
+width:340px;
+box-shadow:0 10px 40px rgba(0,0,0,.4);
+}
+
+/* title */
+
+#title{
+font-size:26px;
+min-height:70px;
+font-weight:600;
+font-family: 'Pacifico',cursive;
+}
+
+/* gift */
+
+.gift{
+font-size:70px;
+cursor:pointer;
+margin-top:20px;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+/* button */
+
+button{
+padding:12px 22px;
+border:none;
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+color:white;
+font-size:15px;
+border-radius:25px;
+cursor:pointer;
+position:absolute;
+transition:.25s;
+}
+
+/* final message */
+
+.final{
+font-family:'Orbitron',sans-serif;
+font-size:30px;
+animation:fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2 id="title"></h2>
+
+<div class="gift" onclick="start()">🎁</div>
+
+</div>
+
+<button id="runBtn" style="display:none;">OPEN GIFT</button>
+
+<script>
+
+/* typewriter text */
+
+let text="Tumhare liye ek Birthday Surprise hai!"
+let i=0
+
+function type(){
+
+if(i<text.length){
+
+document.getElementById("title").innerHTML+=text.charAt(i)
+
+i++
+
+setTimeout(type,40)
+
+}
+
+}
+
+type()
+
+function start(){
+
+document.querySelector(".gift").style.display="none"
+
+document.getElementById("title").innerText="Gift unlock karne ke liye button pakro 😏"
+
+let btn=document.getElementById("runBtn")
+
+btn.style.display="block"
+
+move()
+
+}
+
+/* button move */
+
+function move(){
+
+let btn=document.getElementById("runBtn")
+
+btn.style.top=Math.random()*80+"vh"
+btn.style.left=Math.random()*80+"vw"
+
+}
+
+/* mouse near → run */
+
+runBtn.onmouseover=function(){
+
+move()
+
+}
+
+/* prank ending */
+
+setTimeout(()=>{
+
+document.body.innerHTML=
+
+"<div class='final'>😂😂😂<br><br>Sorry Yaar 😆<br><br>Kaisa laga mera mazak?<br><br>Ab hasso bhi… itna serious kyun ho 😭</div>"
+
+},8000)
+
+</script>
+
+</body>
+</html>
